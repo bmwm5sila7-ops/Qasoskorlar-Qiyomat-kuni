@@ -1,0 +1,1692 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Qasoskorlar: Qiyomat kuni — Premyera Taymeri</title>
+    <meta
+      name="description"
+      content="2026-yil 18-dekabrda premyera qilinadigan Qasoskorlar: Qiyomat kuni filmi uchun rasmiy teskari hisob taymeri."
+    />
+    <meta property="og:title" content="Qasoskorlar: Qiyomat kuni — Premyera Taymeri" />
+    <meta
+      property="og:description"
+      content="2026-yil 18-dekabrda premyera qilinadigan Qasoskorlar: Qiyomat kuni filmi uchun rasmiy teskari hisob taymeri."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Orbitron (raqamlar va sarlavhalar) + Plus Jakarta Sans (o'zbekcha matnlar) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ==========================================================================
+         KONFIGURATSIYA VA RANGLAR TIZIMI (Doctor Doom / Dark Sci-Fi Estetikasi)
+         ========================================================================== */
+      :root {
+        --bg-obsidian: #030504;
+        --bg-surface: rgba(8, 16, 12, 0.58);
+        --bg-surface-strong: rgba(6, 13, 10, 0.82);
+        --emerald-primary: #10b981;
+        --emerald-bright: #34d399;
+        --emerald-dim: rgba(16, 185, 129, 0.24);
+        --emerald-glow: rgba(16, 185, 129, 0.45);
+        --silver-primary: #e2e8f0;
+        --silver-muted: #94a3b8;
+        --gold-accent: #d4af37;
+        --gold-subtle: rgba(212, 175, 55, 0.35);
+        --vignette-core: rgba(3, 5, 4, 0.56);
+        --vignette-mid: rgba(3, 5, 4, 0.78);
+        --vignette-edge: rgba(3, 5, 4, 0.96);
+
+        --font-display: 'Orbitron', sans-serif;
+        --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+        background-color: var(--bg-obsidian);
+        color: var(--silver-primary);
+        font-family: var(--font-body);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-tap-highlight-color: transparent;
+        overflow-x: clip;
+      }
+
+      /* ==========================================================================
+         ORQA FON VIDEO + RASMIY POSTER, VIGNETTE VA KOSMIK ZARRACHALAR
+         ========================================================================== */
+      .backdrop-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        background-color: var(--bg-obsidian);
+        background-image:
+          radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.14), transparent 60%),
+          radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.07), transparent 45%);
+        pointer-events: none;
+      }
+
+      .backdrop-poster {
+        position: absolute;
+        inset: -2%;
+        width: 104%;
+        height: 104%;
+        object-fit: cover;
+        object-position: center 22%;
+        opacity: 0;
+        transform: scale(1.03);
+        transition: opacity 0.9s var(--ease-out-expo), transform 1.4s var(--ease-out-expo);
+        filter: contrast(1.06) saturate(0.95);
+        user-select: none;
+        pointer-events: none;
+      }
+
+      .backdrop-poster.is-loaded {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .backdrop-video-wrap {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .backdrop-video {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 100vw;
+        height: 56.25vw;
+        min-height: 100dvh;
+        min-width: 177.78dvh;
+        transform: translate(-50%, -50%) scale(1.08);
+        border: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 1.1s var(--ease-out-expo);
+      }
+
+      .backdrop-video.is-ready {
+        opacity: 0.9;
+      }
+
+      .backdrop-vignette {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            circle at 50% 42%,
+            var(--vignette-core) 0%,
+            var(--vignette-mid) 56%,
+            var(--vignette-edge) 100%
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(3, 5, 4, 0.72) 0%,
+            rgba(3, 5, 4, 0.28) 35%,
+            rgba(3, 5, 4, 0.62) 75%,
+            rgba(3, 5, 4, 0.96) 100%
+          );
+      }
+
+      #particle-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      /* ==========================================================================
+         ASOSIY SAHIFA JOYLASHUVI
+         ========================================================================== */
+      .page-shell {
+        position: relative;
+        z-index: 3;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding:
+          max(22px, env(safe-area-inset-top))
+          max(20px, env(safe-area-inset-right))
+          max(24px, env(safe-area-inset-bottom))
+          max(20px, env(safe-area-inset-left));
+      }
+
+      .top-utility-bar {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand-mark {
+        font-family: var(--font-display);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: var(--silver-primary);
+        text-transform: uppercase;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-crest {
+        width: 18px;
+        height: 18px;
+        color: var(--emerald-bright);
+        flex-shrink: 0;
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      /* ==========================================================================
+         TUGMALAR TIZIMI
+         ========================================================================== */
+      .btn {
+        appearance: none;
+        border: 1px solid rgba(226, 232, 240, 0.16);
+        background: rgba(8, 16, 12, 0.68);
+        color: var(--silver-primary);
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.2;
+        padding: 11px 18px;
+        min-height: 44px;
+        border-radius: 10px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        white-space: nowrap;
+        touch-action: manipulation;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        transition:
+          transform 0.18s var(--ease-out-expo),
+          border-color 0.18s var(--ease-out-expo),
+          background-color 0.18s var(--ease-out-expo),
+          box-shadow 0.18s var(--ease-out-expo),
+          color 0.18s var(--ease-out-expo);
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        border-color: rgba(16, 185, 129, 0.55);
+        background: rgba(11, 24, 18, 0.86);
+        box-shadow: 0 8px 24px -8px rgba(16, 185, 129, 0.35);
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn:focus-visible {
+        outline: 2px solid var(--emerald-bright);
+        outline-offset: 2px;
+      }
+
+      .btn-primary {
+        border-color: rgba(16, 185, 129, 0.65);
+        background: linear-gradient(
+          135deg,
+          rgba(16, 185, 129, 0.24) 0%,
+          rgba(6, 78, 59, 0.42) 60%,
+          rgba(212, 175, 55, 0.14) 100%
+        );
+        color: #f8fafc;
+        box-shadow:
+          0 0 28px -6px rgba(16, 185, 129, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      }
+
+      .btn-primary:hover {
+        border-color: var(--emerald-bright);
+        background: linear-gradient(
+          135deg,
+          rgba(16, 185, 129, 0.36) 0%,
+          rgba(6, 95, 70, 0.55) 60%,
+          rgba(212, 175, 55, 0.22) 100%
+        );
+        box-shadow:
+          0 0 36px -4px rgba(16, 185, 129, 0.7),
+          inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      }
+
+      .btn-primary.is-active {
+        border-color: var(--gold-accent);
+        box-shadow: 0 0 28px -6px rgba(212, 175, 55, 0.45);
+      }
+
+      .btn-sound.is-on {
+        border-color: rgba(16, 185, 129, 0.6);
+        color: var(--emerald-bright);
+      }
+
+      .btn-subtle {
+        background: rgba(3, 5, 4, 0.62);
+        border-color: rgba(226, 232, 240, 0.12);
+        color: var(--silver-muted);
+        font-size: 0.8125rem;
+        padding: 10px 16px;
+      }
+
+      .btn-subtle:hover {
+        color: var(--silver-primary);
+        border-color: rgba(212, 175, 55, 0.45);
+        box-shadow: 0 6px 20px -8px rgba(212, 175, 55, 0.3);
+      }
+
+      /* ==========================================================================
+         MARKAZIY SAHNA VA SARLAVHA
+         ========================================================================== */
+      .stage {
+        width: 100%;
+        max-width: 1080px;
+        margin: auto;
+        padding: 36px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .hero-header {
+        max-width: 880px;
+        margin-bottom: 40px;
+      }
+
+      .premiere-meta {
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        color: var(--gold-accent);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .meta-sep {
+        color: rgba(226, 232, 240, 0.35);
+      }
+
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4.8vw, 4rem);
+        font-weight: 900;
+        line-height: 1.1;
+        letter-spacing: 0.04em;
+        text-wrap: balance;
+        background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #e2e8f0 48%,
+          #94a3b8 85%,
+          #d4af37 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 24px rgba(16, 185, 129, 0.32))
+          drop-shadow(0 8px 20px rgba(0, 0, 0, 0.85));
+        margin-bottom: 16px;
+      }
+
+      .hero-subtitle {
+        font-size: clamp(1rem, 1.8vw, 1.1875rem);
+        font-weight: 500;
+        color: var(--silver-primary);
+        opacity: 0.92;
+        max-width: 660px;
+        margin: 0 auto;
+        letter-spacing: 0.01em;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+      }
+
+      /* ==========================================================================
+         GLASSMORPHISM TAYMER KARTALARI (3D TILT + RAQAM ANIMATSIYASI)
+         ========================================================================== */
+      .countdown-section {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition:
+          opacity 0.55s var(--ease-out-expo),
+          transform 0.55s var(--ease-out-expo);
+      }
+
+      .countdown-section.is-hidden {
+        display: none;
+      }
+
+      .countdown-section.is-leaving {
+        opacity: 0;
+        transform: scale(0.96) translateY(-10px);
+      }
+
+      .countdown-grid {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+        perspective: 1100px;
+        margin-bottom: 32px;
+      }
+
+      .time-card {
+        position: relative;
+        padding: 30px 18px 24px;
+        border-radius: 18px;
+        background: linear-gradient(
+          165deg,
+          rgba(16, 185, 129, 0.11) 0%,
+          rgba(6, 14, 10, 0.72) 55%,
+          rgba(3, 5, 4, 0.84) 100%
+        );
+        border: 1px solid rgba(16, 185, 129, 0.34);
+        backdrop-filter: blur(20px) saturate(140%);
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
+        box-shadow:
+          0 24px 48px -18px rgba(0, 0, 0, 0.85),
+          0 0 32px -12px rgba(16, 185, 129, 0.28),
+          inset 0 1px 0 rgba(226, 232, 240, 0.14);
+        transform-style: preserve-3d;
+        transition:
+          transform 0.22s var(--ease-out-expo),
+          border-color 0.22s var(--ease-out-expo),
+          box-shadow 0.22s var(--ease-out-expo);
+        overflow: hidden;
+        will-change: transform;
+      }
+
+      .time-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at var(--glare-x, 50%) var(--glare-y, 20%),
+          rgba(52, 211, 153, 0.2) 0%,
+          rgba(212, 175, 55, 0.06) 35%,
+          transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        pointer-events: none;
+      }
+
+      .time-card:hover {
+        border-color: rgba(52, 211, 153, 0.72);
+        box-shadow:
+          0 28px 56px -16px rgba(0, 0, 0, 0.92),
+          0 0 42px -8px rgba(16, 185, 129, 0.48),
+          inset 0 1px 0 rgba(212, 175, 55, 0.28);
+      }
+
+      .time-card:hover::before {
+        opacity: 1;
+      }
+
+      .card-corner-gold {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 10px;
+        height: 10px;
+        border-top: 1.5px solid var(--gold-subtle);
+        border-right: 1.5px solid var(--gold-subtle);
+        pointer-events: none;
+      }
+
+      .card-corner-emerald {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        width: 10px;
+        height: 10px;
+        border-bottom: 1.5px solid rgba(16, 185, 129, 0.45);
+        border-left: 1.5px solid rgba(16, 185, 129, 0.45);
+        pointer-events: none;
+      }
+
+      .time-value-wrap {
+        position: relative;
+        height: clamp(3.5rem, 6.5vw, 5.25rem);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+        transform: translateZ(20px);
+      }
+
+      .time-value {
+        font-family: var(--font-display);
+        font-size: clamp(2.75rem, 5.6vw, 4.75rem);
+        font-weight: 900;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.03em;
+        color: #f8fafc;
+        text-shadow:
+          0 0 18px rgba(16, 185, 129, 0.65),
+          0 0 40px rgba(16, 185, 129, 0.25);
+        display: inline-block;
+        will-change: transform, opacity;
+      }
+
+      .time-value.is-ticking {
+        animation: digitFlip 0.28s var(--ease-out-expo);
+      }
+
+      @keyframes digitFlip {
+        0% {
+          opacity: 0.35;
+          transform: translateY(-10px) scale(0.95);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .time-label {
+        font-family: var(--font-display);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        color: var(--emerald-bright);
+        text-transform: uppercase;
+        transform: translateZ(12px);
+      }
+
+      /* ==========================================================================
+         PREMYERA PROGRESS BARI
+         ========================================================================== */
+      .progress-panel {
+        width: 100%;
+        max-width: 720px;
+        margin-bottom: 34px;
+      }
+
+      .progress-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--silver-muted);
+        margin-bottom: 10px;
+      }
+
+      .progress-percent {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--emerald-bright);
+      }
+
+      .progress-track {
+        position: relative;
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(226, 232, 240, 0.08);
+        border: 1px solid rgba(16, 185, 129, 0.2);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        position: relative;
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          #059669 0%,
+          #10b981 55%,
+          #34d399 82%,
+          #d4af37 100%
+        );
+        box-shadow: 0 0 18px rgba(16, 185, 129, 0.75);
+        transition: width 0.6s var(--ease-out-expo);
+      }
+
+      /* ==========================================================================
+         HARAKATLAR VA BILDIRISHNOMA HOLATI
+         ========================================================================== */
+      .cta-cluster {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .status-note {
+        min-height: 20px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--emerald-bright);
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+        transition: opacity 0.25s ease;
+      }
+
+      .status-note.is-warning {
+        color: #fbbf24;
+      }
+
+      /* ==========================================================================
+         AVTOMATIK PREMYERA VIDEO REJIMI
+         ========================================================================== */
+      .premiere-section {
+        width: 100%;
+        max-width: 960px;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+        transition:
+          opacity 0.65s var(--ease-out-expo),
+          transform 0.65s var(--ease-out-expo);
+      }
+
+      .premiere-section.is-visible {
+        display: flex;
+      }
+
+      .premiere-section.is-entered {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .premiere-announcement {
+        font-family: var(--font-display);
+        font-size: clamp(1rem, 2.2vw, 1.375rem);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: var(--emerald-bright);
+        text-shadow: 0 0 20px rgba(16, 185, 129, 0.55);
+        margin-bottom: 20px;
+      }
+
+      .video-frame-shell {
+        position: relative;
+        width: min(100%, 920px, calc(58dvh * 16 / 9));
+        aspect-ratio: 16 / 9;
+        border-radius: 18px;
+        padding: 3px;
+        background: linear-gradient(
+          135deg,
+          rgba(16, 185, 129, 0.85),
+          rgba(212, 175, 55, 0.55),
+          rgba(16, 185, 129, 0.85)
+        );
+        box-shadow:
+          0 32px 72px -18px rgba(0, 0, 0, 0.95),
+          0 0 56px -8px rgba(16, 185, 129, 0.45);
+        margin-bottom: 24px;
+      }
+
+      .video-frame-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 15px;
+        overflow: hidden;
+        background-color: #020403;
+      }
+
+      .video-frame-inner iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+
+      .premiere-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      /* ==========================================================================
+         PASTKI QISM (SINOV REJIMI)
+         ========================================================================== */
+      .bottom-bar {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding-top: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        border-top: 1px solid rgba(226, 232, 240, 0.08);
+      }
+
+      .footer-caption {
+        font-size: 0.8125rem;
+        color: var(--silver-muted);
+      }
+
+      .footer-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      /* ==========================================================================
+         NOUTBUK (1280x720 / 1366x768) VA TELEFON MOSLASHUVI
+         ========================================================================== */
+      @media (max-height: 820px) and (min-width: 769px) {
+        .page-shell {
+          padding-top: 16px;
+          padding-bottom: 18px;
+        }
+
+        .stage {
+          padding: 18px 0;
+        }
+
+        .hero-header {
+          margin-bottom: 26px;
+        }
+
+        .hero-title {
+          font-size: clamp(1.9rem, 4.1vw, 3.35rem);
+          margin-bottom: 10px;
+        }
+
+        .countdown-grid {
+          gap: 16px;
+          margin-bottom: 22px;
+        }
+
+        .time-card {
+          padding: 22px 14px 18px;
+        }
+
+        .progress-panel {
+          margin-bottom: 24px;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .countdown-grid {
+          gap: 14px;
+        }
+
+        .time-card {
+          padding: 24px 12px 20px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .page-shell {
+          padding:
+            max(16px, env(safe-area-inset-top))
+            max(14px, env(safe-area-inset-right))
+            max(18px, env(safe-area-inset-bottom))
+            max(14px, env(safe-area-inset-left));
+        }
+
+        .top-utility-bar {
+          justify-content: space-between;
+          gap: 10px;
+        }
+
+        .stage {
+          padding: 22px 0;
+        }
+
+        .hero-header {
+          margin-bottom: 24px;
+        }
+
+        .premiere-meta {
+          font-size: 0.75rem;
+          gap: 6px;
+          margin-bottom: 10px;
+        }
+
+        .hero-title {
+          font-size: clamp(1.65rem, 7.2vw, 2.5rem);
+          margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+          font-size: 0.9375rem;
+        }
+
+        .countdown-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+          margin-bottom: 22px;
+        }
+
+        .time-card {
+          padding: 20px 10px 16px;
+          border-radius: 14px;
+        }
+
+        .time-value-wrap {
+          height: clamp(2.75rem, 11vw, 3.75rem);
+          margin-bottom: 6px;
+        }
+
+        .time-value {
+          font-size: clamp(2.25rem, 10.5vw, 3.25rem);
+        }
+
+        .time-label {
+          font-size: 0.75rem;
+          letter-spacing: 0.16em;
+        }
+
+        .progress-panel {
+          margin-bottom: 24px;
+        }
+
+        .progress-header {
+          font-size: 0.75rem;
+        }
+
+        .cta-cluster {
+          width: 100%;
+        }
+
+        .btn-primary,
+        .btn-subtle {
+          white-space: normal;
+          text-align: center;
+          max-width: 100%;
+          line-height: 1.35;
+        }
+
+        .cta-cluster .btn-primary {
+          width: 100%;
+          max-width: 420px;
+          padding: 13px 16px;
+        }
+
+        .video-frame-shell {
+          width: 100%;
+          border-radius: 14px;
+          margin-bottom: 18px;
+        }
+
+        .video-frame-inner {
+          border-radius: 11px;
+        }
+
+        .bottom-bar {
+          flex-direction: column;
+          text-align: center;
+          gap: 12px;
+          padding-top: 14px;
+        }
+
+        .btn {
+          font-size: 0.8125rem;
+          padding: 10px 14px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .brand-mark {
+          font-size: 0.75rem;
+          letter-spacing: 0.12em;
+        }
+
+        .hero-title {
+          font-size: 1.45rem;
+        }
+
+        .time-value {
+          font-size: 2rem;
+        }
+      }
+
+      @media (max-height: 520px) and (orientation: landscape) {
+        .stage {
+          padding: 12px 0;
+        }
+
+        .hero-header {
+          margin-bottom: 16px;
+        }
+
+        .hero-title {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          margin-bottom: 6px;
+        }
+
+        .countdown-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 10px;
+          margin-bottom: 16px;
+        }
+
+        .time-card {
+          padding: 14px 8px 12px;
+        }
+
+        .time-value-wrap {
+          height: 2.5rem;
+          margin-bottom: 4px;
+        }
+
+        .time-value {
+          font-size: 2rem;
+        }
+
+        .progress-panel {
+          margin-bottom: 16px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Orqa fon videosi (Marvel rasmiy treyleri) + zaxira rasmiy poster va vignette -->
+    <div class="backdrop-layer" aria-hidden="true">
+      <img
+        id="poster-image"
+        class="backdrop-poster"
+        src=""
+        alt="Qasoskorlar: Qiyomat kuni rasmiy posteri"
+        referrerpolicy="no-referrer"
+      />
+      <div class="backdrop-video-wrap">
+        <iframe
+          id="bg-video-iframe"
+          class="backdrop-video"
+          title="Qasoskorlar: Qiyomat kuni orqa fon videosi"
+          src=""
+          allow="autoplay; encrypted-media"
+          referrerpolicy="strict-origin-when-cross-origin"
+          tabindex="-1"
+        ></iframe>
+      </div>
+    </div>
+    <div class="backdrop-vignette" aria-hidden="true"></div>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <div class="page-shell">
+      <!-- Yuqori boshqaruv paneli -->
+      <header class="top-utility-bar">
+        <div class="brand-mark">
+          <svg
+            class="brand-crest"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path d="M12 2L4 6.5v5.5c0 5.2 3.4 9.6 8 11 4.6-1.4 8-5.8 8-11V6.5L12 2z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+          <span>Qiyomat Kuni</span>
+        </div>
+
+        <div class="top-actions">
+          <button
+            id="sound-toggle-btn"
+            class="btn btn-sound"
+            type="button"
+            aria-pressed="false"
+          >
+            🔇 Tovush: O'chiq
+          </button>
+        </div>
+      </header>
+
+      <!-- Asosiy markaziy sahna -->
+      <main class="stage">
+        <div class="hero-header">
+          <p class="premiere-meta">
+            <span>Marvel Studios</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>Kinoteatrlarda 2026-yil 18-dekabr</span>
+          </p>
+          <h1 class="hero-title">QASOSKORLAR: QIYOMAT KUNI</h1>
+          <p class="hero-subtitle">
+            Multikoinot taqdiri hal bo'ladigan kun — 2026-yil 18-dekabr
+          </p>
+        </div>
+
+        <!-- Taymer bo'limi -->
+        <section id="countdown-section" class="countdown-section" aria-label="Premyeragacha qolgan vaqt">
+          <div class="countdown-grid">
+            <article class="time-card" data-tilt-card>
+              <span class="card-corner-gold" aria-hidden="true"></span>
+              <span class="card-corner-emerald" aria-hidden="true"></span>
+              <div class="time-value-wrap">
+                <span id="days-value" class="time-value">00</span>
+              </div>
+              <div class="time-label">KUN</div>
+            </article>
+
+            <article class="time-card" data-tilt-card>
+              <span class="card-corner-gold" aria-hidden="true"></span>
+              <span class="card-corner-emerald" aria-hidden="true"></span>
+              <div class="time-value-wrap">
+                <span id="hours-value" class="time-value">00</span>
+              </div>
+              <div class="time-label">SOAT</div>
+            </article>
+
+            <article class="time-card" data-tilt-card>
+              <span class="card-corner-gold" aria-hidden="true"></span>
+              <span class="card-corner-emerald" aria-hidden="true"></span>
+              <div class="time-value-wrap">
+                <span id="minutes-value" class="time-value">00</span>
+              </div>
+              <div class="time-label">DAQIQA</div>
+            </article>
+
+            <article class="time-card" data-tilt-card>
+              <span class="card-corner-gold" aria-hidden="true"></span>
+              <span class="card-corner-emerald" aria-hidden="true"></span>
+              <div class="time-value-wrap">
+                <span id="seconds-value" class="time-value">00</span>
+              </div>
+              <div class="time-label">SONIYA</div>
+            </article>
+          </div>
+
+          <div class="progress-panel">
+            <div class="progress-header">
+              <span>Premyeragacha bosib o'tilgan yo'l</span>
+              <span id="progress-percent" class="progress-percent">0.00%</span>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              id="progress-bar-role"
+            >
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="cta-cluster">
+            <button id="notify-btn" class="btn btn-primary" type="button">
+              🔔 Premyera boshlanganda telefonga xabar yuborish
+            </button>
+            <p id="status-note" class="status-note" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <!-- Premyera boshlanganda yoki Sinov rejimida ochiladigan kino treyler sahnasi -->
+        <section
+          id="premiere-section"
+          class="premiere-section"
+          aria-label="Rasmiy premyera videosi"
+        >
+          <p class="premiere-announcement">
+            Qasoskorlar: Qiyomat kuni premyerasi boshlandi!
+          </p>
+
+          <div class="video-frame-shell">
+            <div class="video-frame-inner">
+              <iframe
+                id="trailer-iframe"
+                title="Qasoskorlar: Qiyomat kuni rasmiy treyleri"
+                src=""
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="premiere-actions">
+            <button id="back-to-timer-btn" class="btn btn-primary" type="button">
+              Taymerga qaytish
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Pastki qism: Sinov rejimi -->
+      <footer class="bottom-bar">
+        <p class="footer-caption">
+          2026-yil 18-dekabr · Katta ekranlarda
+        </p>
+        <div class="footer-controls">
+          <button id="test-mode-btn" class="btn btn-subtle" type="button">
+            ⚡ Sinov rejimi (Vaqt tugashini tekshirish)
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        // =========================================================================
+        // MARVEL RASMIY VIDEO VA POSTER KONFIGURATSIYASI
+        // =========================================================================
+        const VIDEO_ID = 'Wb8Tq_HD4E8';
+        const BACKGROUND_VIDEO_URL =
+          'https://www.youtube.com/embed/' +
+          VIDEO_ID +
+          '?autoplay=1&mute=1&loop=1&playlist=' +
+          VIDEO_ID +
+          '&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&disablekb=1';
+        const PREMIERE_VIDEO_URL =
+          'https://www.youtube.com/embed/' +
+          VIDEO_ID +
+          '?autoplay=1&rel=0&modestbranding=1';
+
+        const LOCAL_DOOMSDAY_BACKDROP =
+          '/src/assets/images/doomsday_poster_backdrop_1796306695235.jpg';
+
+        const BACKDROP_CANDIDATES = [
+          'https://cdn.marvel.com/content/1x/avengersdoomsday_lob_mas_dsk.webp',
+          'https://cdn.marvel.com/content/2x/avengersdoomsday_lob_mas_mob_03.webp',
+          'https://image.tmdb.org/t/p/original/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg',
+          LOCAL_DOOMSDAY_BACKDROP,
+        ];
+
+        const PREMIERE_DATE = new Date(2026, 11, 18, 0, 0, 0).getTime(); // 2026-yil 18-dekabr, 00:00:00
+        const COUNTDOWN_START_DATE = new Date(2025, 11, 18, 0, 0, 0).getTime();
+        const STORAGE_NOTIFY_ENABLED = 'doomsday_notify_enabled_v1';
+
+        // DOM elementlari
+        const posterImg = document.getElementById('poster-image');
+        const bgVideoIframe = document.getElementById('bg-video-iframe');
+        const soundToggleBtn = document.getElementById('sound-toggle-btn');
+
+        const countdownSection = document.getElementById('countdown-section');
+        const premiereSection = document.getElementById('premiere-section');
+        const trailerIframe = document.getElementById('trailer-iframe');
+
+        const daysEl = document.getElementById('days-value');
+        const hoursEl = document.getElementById('hours-value');
+        const minutesEl = document.getElementById('minutes-value');
+        const secondsEl = document.getElementById('seconds-value');
+
+        const progressFillEl = document.getElementById('progress-fill');
+        const progressPercentEl = document.getElementById('progress-percent');
+        const progressBarRole = document.getElementById('progress-bar-role');
+
+        const notifyBtn = document.getElementById('notify-btn');
+        const statusNoteEl = document.getElementById('status-note');
+        const testModeBtn = document.getElementById('test-mode-btn');
+        const backToTimerBtn = document.getElementById('back-to-timer-btn');
+
+        // Holat o'zgaruvchilari
+        let isSoundEnabled = false;
+        let audioCtx = null;
+        let isPremiereMode = false;
+        let isManualTestMode = false;
+        let premiereNotified = false;
+        let timerInterval = null;
+        const prevValues = { days: '', hours: '', minutes: '', seconds: '' };
+
+        // =========================================================================
+        // 1. ORQA FON VIDEO VA ZAXIRA MARVEL POSTERI
+        // =========================================================================
+        function loadWithFallbacks(imgEl, candidates, onReady) {
+          let index = 0;
+
+          function tryNext() {
+            if (index >= candidates.length) return;
+            const url = candidates[index];
+            index += 1;
+            imgEl.src = url;
+          }
+
+          imgEl.addEventListener('load', function () {
+            if (typeof onReady === 'function') onReady();
+          });
+
+          imgEl.addEventListener('error', function () {
+            tryNext();
+          });
+
+          tryNext();
+        }
+
+        loadWithFallbacks(posterImg, BACKDROP_CANDIDATES, function () {
+          posterImg.classList.add('is-loaded');
+        });
+
+        function startBackgroundVideo() {
+          bgVideoIframe.classList.remove('is-ready');
+          bgVideoIframe.src = BACKGROUND_VIDEO_URL;
+        }
+
+        function stopBackgroundVideo() {
+          bgVideoIframe.classList.remove('is-ready');
+          bgVideoIframe.src = '';
+        }
+
+        bgVideoIframe.addEventListener('load', function () {
+          if (bgVideoIframe.getAttribute('src')) {
+            bgVideoIframe.classList.add('is-ready');
+          }
+        });
+
+        startBackgroundVideo();
+
+        // =========================================================================
+        // 2. WEB AUDIO API — SCI-FI AMBIENT TICK VA PREMYERA TOVUSHI
+        // =========================================================================
+        function getAudioContext() {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) {
+              audioCtx = new Ctx();
+            }
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+          return audioCtx;
+        }
+
+        function playSciFiTick() {
+          if (!isSoundEnabled || isPremiereMode) return;
+          const ctx = getAudioContext();
+          if (!ctx) return;
+
+          const now = ctx.currentTime;
+
+          const subOsc = ctx.createOscillator();
+          const subGain = ctx.createGain();
+          subOsc.type = 'sine';
+          subOsc.frequency.setValueAtTime(62, now);
+          subOsc.frequency.exponentialRampToValueAtTime(38, now + 0.09);
+
+          subGain.gain.setValueAtTime(0.0001, now);
+          subGain.gain.linearRampToValueAtTime(0.08, now + 0.008);
+          subGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+
+          subOsc.connect(subGain);
+          subGain.connect(ctx.destination);
+          subOsc.start(now);
+          subOsc.stop(now + 0.12);
+
+          const pingOsc = ctx.createOscillator();
+          const pingFilter = ctx.createBiquadFilter();
+          const pingGain = ctx.createGain();
+
+          pingOsc.type = 'triangle';
+          pingOsc.frequency.setValueAtTime(920, now);
+          pingOsc.frequency.exponentialRampToValueAtTime(540, now + 0.055);
+
+          pingFilter.type = 'bandpass';
+          pingFilter.frequency.setValueAtTime(1100, now);
+          pingFilter.Q.setValueAtTime(4.5, now);
+
+          pingGain.gain.setValueAtTime(0.0001, now);
+          pingGain.gain.linearRampToValueAtTime(0.045, now + 0.004);
+          pingGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+
+          pingOsc.connect(pingFilter);
+          pingFilter.connect(pingGain);
+          pingGain.connect(ctx.destination);
+          pingOsc.start(now);
+          pingOsc.stop(now + 0.07);
+        }
+
+        function playPremiereChord() {
+          if (!isSoundEnabled) return;
+          const ctx = getAudioContext();
+          if (!ctx) return;
+
+          const now = ctx.currentTime;
+          const freqs = [110, 164.81, 220, 329.63];
+
+          freqs.forEach(function (freq) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now);
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(220, now);
+            filter.frequency.exponentialRampToValueAtTime(1400, now + 0.45);
+            filter.frequency.exponentialRampToValueAtTime(320, now + 1.6);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.045, now + 0.2);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.7);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 1.75);
+          });
+        }
+
+        soundToggleBtn.addEventListener('click', function () {
+          isSoundEnabled = !isSoundEnabled;
+          if (isSoundEnabled) {
+            getAudioContext();
+            playSciFiTick();
+            soundToggleBtn.textContent = '🔊 Tovush: Yoniq';
+            soundToggleBtn.classList.add('is-on');
+            soundToggleBtn.setAttribute('aria-pressed', 'true');
+          } else {
+            soundToggleBtn.textContent = "🔇 Tovush: O'chiq";
+            soundToggleBtn.classList.remove('is-on');
+            soundToggleBtn.setAttribute('aria-pressed', 'false');
+          }
+        });
+
+        // =========================================================================
+        // 3. PUSH BILDIRISHNOMALAR
+        // =========================================================================
+        function setStatusNote(message, isWarning) {
+          statusNoteEl.textContent = message;
+          statusNoteEl.classList.toggle('is-warning', Boolean(isWarning));
+        }
+
+        function syncNotificationButtonState() {
+          if (!('Notification' in window)) return;
+          if (Notification.permission === 'granted') {
+            let stored = false;
+            try {
+              stored = localStorage.getItem(STORAGE_NOTIFY_ENABLED) === '1';
+            } catch (_) {}
+            if (stored) {
+              notifyBtn.textContent = '✅ Xabarnoma faollashtirilgan';
+              notifyBtn.classList.add('is-active');
+            }
+          }
+        }
+
+        function sendBrowserNotification(title, body) {
+          if (!('Notification' in window)) return false;
+          if (Notification.permission !== 'granted') return false;
+          try {
+            new Notification(title, {
+              body: body,
+              icon: LOCAL_DOOMSDAY_BACKDROP,
+            });
+            return true;
+          } catch (_) {
+            return false;
+          }
+        }
+
+        notifyBtn.addEventListener('click', async function () {
+          if (!('Notification' in window)) {
+            setStatusNote(
+              "Brauzeringiz push-xabarnomalarni qo'llab-quvvatlamaydi.",
+              true
+            );
+            return;
+          }
+
+          if (Notification.permission === 'denied') {
+            setStatusNote(
+              'Brauzer sozlamalaridan bildirishnomalarga ruxsat bering.',
+              true
+            );
+            return;
+          }
+
+          try {
+            const permission =
+              Notification.permission === 'granted'
+                ? 'granted'
+                : await Notification.requestPermission();
+
+            if (permission === 'granted') {
+              try {
+                localStorage.setItem(STORAGE_NOTIFY_ENABLED, '1');
+              } catch (_) {}
+              notifyBtn.textContent = '✅ Xabarnoma faollashtirilgan';
+              notifyBtn.classList.add('is-active');
+              setStatusNote(
+                'Xabarnoma faollashtirildi! Premyera boshlanganda darhol xabar beramiz.',
+                false
+              );
+              sendBrowserNotification(
+                'Qasoskorlar: Qiyomat kuni',
+                "Premyera boshlanganda sizga darhol xabar yuboriladi!"
+              );
+            } else {
+              setStatusNote(
+                'Bildirishnoma ruxsati berilmadi. Xohlasangiz qayta urinib ko‘ring.',
+                true
+              );
+            }
+          } catch (_) {
+            setStatusNote(
+              "Xabarnoma so'rovini yuborib bo'lmadi.",
+              true
+            );
+          }
+        });
+
+        syncNotificationButtonState();
+
+        // =========================================================================
+        // 4. TAYMER, PROGRESS BAR VA AVTOMATIK PREMYERA VIDEO REJIMI
+        // =========================================================================
+        function pad2(num) {
+          return String(num).padStart(2, '0');
+        }
+
+        function updateDigit(el, key, valueStr) {
+          if (prevValues[key] === valueStr) return;
+          prevValues[key] = valueStr;
+          el.textContent = valueStr;
+          el.classList.remove('is-ticking');
+          void el.offsetWidth;
+          el.classList.add('is-ticking');
+        }
+
+        function enterPremiereMode(triggerNotification) {
+          if (isPremiereMode) return;
+          isPremiereMode = true;
+
+          if (triggerNotification && !premiereNotified) {
+            premiereNotified = true;
+            sendBrowserNotification(
+              'Qasoskorlar: Qiyomat kuni premyerasi boshlandi!',
+              'Rasmiy treyler va premyera sahnasi ochildi.'
+            );
+          }
+
+          stopBackgroundVideo();
+          playPremiereChord();
+
+          countdownSection.classList.add('is-leaving');
+          setTimeout(function () {
+            countdownSection.classList.add('is-hidden');
+            countdownSection.classList.remove('is-leaving');
+
+            premiereSection.classList.add('is-visible');
+            trailerIframe.src = PREMIERE_VIDEO_URL;
+            testModeBtn.style.display = 'none';
+
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                premiereSection.classList.add('is-entered');
+              });
+            });
+          }, 360);
+        }
+
+        function exitPremiereMode() {
+          isPremiereMode = false;
+          isManualTestMode = false;
+          premiereNotified = false;
+
+          premiereSection.classList.remove('is-entered');
+          setTimeout(function () {
+            premiereSection.classList.remove('is-visible');
+            trailerIframe.src = '';
+            countdownSection.classList.remove('is-hidden');
+            testModeBtn.style.display = 'inline-flex';
+            startBackgroundVideo();
+            updateCountdown(false);
+          }, 320);
+        }
+
+        function updateCountdown(playAudioTick) {
+          if (isManualTestMode) return;
+
+          const now = Date.now();
+          const remaining = PREMIERE_DATE - now;
+
+          const totalDuration = Math.max(1, PREMIERE_DATE - COUNTDOWN_START_DATE);
+          const elapsed = Math.min(totalDuration, Math.max(0, now - COUNTDOWN_START_DATE));
+          const percent = (elapsed / totalDuration) * 100;
+          const clampedPercent = Math.min(100, Math.max(0, percent));
+
+          progressFillEl.style.width = clampedPercent.toFixed(2) + '%';
+          progressPercentEl.textContent = clampedPercent.toFixed(2) + '%';
+          progressBarRole.setAttribute('aria-valuenow', clampedPercent.toFixed(2));
+
+          if (remaining <= 0) {
+            updateDigit(daysEl, 'days', '00');
+            updateDigit(hoursEl, 'hours', '00');
+            updateDigit(minutesEl, 'minutes', '00');
+            updateDigit(secondsEl, 'seconds', '00');
+            enterPremiereMode(true);
+            return;
+          }
+
+          const totalSeconds = Math.floor(remaining / 1000);
+          const days = Math.floor(totalSeconds / 86400);
+          const hours = Math.floor((totalSeconds % 86400) / 3600);
+          const minutes = Math.floor((totalSeconds % 3600) / 60);
+          const seconds = totalSeconds % 60;
+
+          const daysStr = days >= 100 ? String(days) : pad2(days);
+          const hoursStr = pad2(hours);
+          const minutesStr = pad2(minutes);
+          const secondsStr = pad2(seconds);
+
+          const secondChanged = prevValues.seconds !== secondsStr;
+
+          updateDigit(daysEl, 'days', daysStr);
+          updateDigit(hoursEl, 'hours', hoursStr);
+          updateDigit(minutesEl, 'minutes', minutesStr);
+          updateDigit(secondsEl, 'seconds', secondsStr);
+
+          if (playAudioTick && secondChanged) {
+            playSciFiTick();
+          }
+        }
+
+        updateCountdown(false);
+        timerInterval = setInterval(function () {
+          updateCountdown(true);
+        }, 250);
+
+        testModeBtn.addEventListener('click', function () {
+          isManualTestMode = true;
+          updateDigit(daysEl, 'days', '00');
+          updateDigit(hoursEl, 'hours', '00');
+          updateDigit(minutesEl, 'minutes', '00');
+          updateDigit(secondsEl, 'seconds', '00');
+          progressFillEl.style.width = '100%';
+          progressPercentEl.textContent = '100.00%';
+          progressBarRole.setAttribute('aria-valuenow', '100');
+          enterPremiereMode(true);
+        });
+
+        backToTimerBtn.addEventListener('click', function () {
+          if (PREMIERE_DATE - Date.now() <= 0) {
+            isManualTestMode = true;
+            isPremiereMode = false;
+            premiereSection.classList.remove('is-entered', 'is-visible');
+            trailerIframe.src = '';
+            countdownSection.classList.remove('is-hidden');
+            testModeBtn.style.display = 'inline-flex';
+            startBackgroundVideo();
+            setStatusNote(
+              'Premyera sanasi yetib keldi! Treylerni istalgan vaqtda ochishingiz mumkin.',
+              false
+            );
+            return;
+          }
+          exitPremiereMode();
+        });
+
+        // =========================================================================
+        // 5. KARTALARDA 3D TILT EFFEKTI (SICHQONCHA HARAKATI BILAN)
+        // =========================================================================
+        const prefersReducedMotion = window.matchMedia(
+          '(prefers-reduced-motion: reduce)'
+        ).matches;
+        const canHover = window.matchMedia('(hover: hover)').matches;
+
+        if (!prefersReducedMotion && canHover) {
+          const cards = document.querySelectorAll('[data-tilt-card]');
+          cards.forEach(function (card) {
+            card.addEventListener('mousemove', function (e) {
+              const rect = card.getBoundingClientRect();
+              const x = (e.clientX - rect.left) / rect.width;
+              const y = (e.clientY - rect.top) / rect.height;
+              const rotateY = (x - 0.5) * 14;
+              const rotateX = (0.5 - y) * 14;
+
+              card.style.setProperty('--glare-x', (x * 100).toFixed(1) + '%');
+              card.style.setProperty('--glare-y', (y * 100).toFixed(1) + '%');
+              card.style.transform =
+                'perspective(900px) rotateX(' +
+                rotateX.toFixed(2) +
+                'deg) rotateY(' +
+                rotateY.toFixed(2) +
+                'deg) translateY(-4px)';
+            });
+
+            card.addEventListener('mouseleave', function () {
+              card.style.transform = '';
+            });
+          });
+        }
+
+        // =========================================================================
+        // 6. HTML5 CANVAS — SUZIB YURUVCHI ZUMRAD KOSMIK ENERGIYA ZARRACHALARI
+        // =========================================================================
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+
+        if (ctx && !prefersReducedMotion) {
+          let width = 0;
+          let height = 0;
+          let dpr = 1;
+          const particles = [];
+          const PARTICLE_COUNT = window.innerWidth < 768 ? 32 : 64;
+
+          function resizeCanvas() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+
+          function createParticle(startAtBottom) {
+            const isGold = Math.random() < 0.14;
+            return {
+              x: Math.random() * width,
+              y: startAtBottom ? height + Math.random() * 60 : Math.random() * height,
+              radius: 0.9 + Math.random() * 2.2,
+              speedY: 0.18 + Math.random() * 0.45,
+              driftAmp: 0.25 + Math.random() * 0.6,
+              driftFreq: 0.008 + Math.random() * 0.015,
+              phase: Math.random() * Math.PI * 2,
+              alpha: 0.2 + Math.random() * 0.55,
+              color: isGold ? '212, 175, 55' : '16, 185, 129',
+            };
+          }
+
+          resizeCanvas();
+          for (let i = 0; i < PARTICLE_COUNT; i++) {
+            particles.push(createParticle(false));
+          }
+
+          window.addEventListener('resize', resizeCanvas, { passive: true });
+
+          let frameTick = 0;
+          function animateParticles() {
+            frameTick += 1;
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < particles.length; i++) {
+              const p = particles[i];
+              p.y -= p.speedY;
+              p.x += Math.sin(frameTick * p.driftFreq + p.phase) * p.driftAmp * 0.35;
+
+              if (p.y < -12) {
+                particles[i] = createParticle(true);
+                continue;
+              }
+
+              const glowRadius = p.radius * 4.2;
+              const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowRadius);
+              grad.addColorStop(0, 'rgba(' + p.color + ', ' + p.alpha + ')');
+              grad.addColorStop(0.4, 'rgba(' + p.color + ', ' + p.alpha * 0.35 + ')');
+              grad.addColorStop(1, 'rgba(' + p.color + ', 0)');
+
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, glowRadius, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            requestAnimationFrame(animateParticles);
+          }
+
+          requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('beforeunload', function () {
+          if (timerInterval) clearInterval(timerInterval);
+        });
+      })();
+    </script>
+  </body>
+</html>

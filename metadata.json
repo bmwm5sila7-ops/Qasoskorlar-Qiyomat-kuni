@@ -1,0 +1,6 @@
+{
+  "name": "Qasoskorlar: Qiyomat kuni — Premyera Taymeri",
+  "description": "2026-yil 18-dekabrda premyera qilinadigan Qasoskorlar: Qiyomat kuni filmi uchun rasmiy teskari hisob taymeri.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
